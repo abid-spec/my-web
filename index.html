@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZehnEDeen - Official Website</title>
+  <style>
+    :root {
+      --txt: #000;
+      --panel: rgba(255,255,255,.9);
+      --panel-strong: rgba(255,255,255,.8);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('background.jpg') no-repeat center center/cover;
+      color: var(--txt);
+      text-align: center;
+    }
+    a { color: var(--txt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      padding: 20px;
+      background: var(--panel-strong);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    nav { margin: 15px 0; }
+    nav a { margin: 0 15px; font-weight: bold; }
+
+    section {
+      padding: 30px;
+      background: var(--panel);
+      margin: 20px auto;
+      width: 90%;
+      max-width: 1000px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.2);
+      transition: transform 0.3s ease;
+    }
+    iframe {
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,.3);
+      margin: 15px 0;
+    }
+
+    footer {
+      padding: 20px;
+      background: rgba(0,0,0,.8);
+      color: #fff;
+      margin-top: 20px;
+    }
+    footer a { color: #fff; }
+
+    .subscribe {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      background: red;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    /* Animations */
+    .gradient-text {
+      background: linear-gradient(90deg, #000, #444, #000);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid var(--txt);
+      width: 14ch;
+      animation: typing 2.6s steps(14, end) 0.2s 1 both, blink .8s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 14ch; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    h2 {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      height: 2px;
+      width: 0%;
+      background: currentColor;
+      transform: translateX(-50%);
+      transition: width .6s ease;
+    }
+    .in h2::after { width: 60%; }
+
+    /* Shake animation for hover */
+    .shake:hover {
+      animation: shake 0.5s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gradient-text, .typewriter, .reveal, h2::after { animation: none; transition: none; }
+      .typewriter { border-right: 0; width: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="gradient-text">ZehnEDeen</h1>
+    <h3><span class="typewriter">Assalamualikum</span></h3>
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#community">Community</a>
+      <a href="#videos">Videos</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about" class="reveal shake">
+    <h2>About Us</h2>
+    <p>Welcome to <b>ZehnEDeen</b> – spreading Islamic knowledge, motivation, and the beauty of the Quran &amp; Sunnah.</p>
+    <a class="subscribe" href="https://www.youtube.com/@zehnEdeen" target="_blank" rel="noopener">Subscribe My Channel</a>
+  </section>
+
+  <section id="community" class="reveal shake">
+    <h2>Community</h2>
+    <p>Join our growing community of believers! Here we share reminders, Quranic wisdom, and uplifting content.</p>
+  </section>
+
+  <section id="videos" class="reveal">
+    <h2>Latest Videos</h2>
+    <iframe width="100%" height="500" 
+      src="https://www.youtube.com/embed/77-U0Bu5Tr8?autoplay=1&mute=1"
+      title="Latest Video" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </section>
+
+  <section id="shorts" class="reveal">
+    <h2>YouTube Shorts</h2>
+    <iframe width="300" height="500" src="https://www.youtube.com/embed/aOcSuyuvLq0"
+      title="Short 1" frameborder="0" allowfullscreen></iframe>
+    <iframe width="300" height="500" src="https://www.youtube.com/embed/UHgbeHoPSO0"
+      title="Short 2" frameborder="0" allowfullscreen></iframe>
+    <iframe width="300" height="500" src="https://www.youtube.com/embed/SZU1eWloSQQ"
+      title="Short 3" frameborder="0" allowfullscreen></iframe>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2>My Skills</h2>
+    <ul style="list-style:none; padding:0;">
+      <li>💻 HTML</li>
+      <li>⚙️ C Language</li>
+      <li>🐍 Python</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="reveal shake">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:yanabiyanbi19@gmail.com">yanabiyanbi19@gmail.com</a></p>
+    <p>Instagram: <a href="https://www.instagram.com/_alqabid_7895" target="_blank">@_alqabid_7895</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Mohd.Abid | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
